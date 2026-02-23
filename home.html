@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>JS Bin</title>
+	</head>
+	<body>
+		<form>
+			<label>
+				Depenses
+				<input type="text" required />
+			</label>
+			<button type="submit">Ajouter</button>
+		</form>
+		<button id="death" onclick="myFunction()">Remove</button>
+		<section id="content">
+			<h3>Pas de depenses</h3>
+		</section>
+
+		<script>
+			const input = document.querySelector("input");
+			const form = document.querySelector("form");
+			const section = document.querySelector("#content");
+			const $h3 = document.querySelector("h3");
+			const death = document.querySelector("death");
+
+			form.addEventListener("submit", (e) => {
+				e.preventDefault();
+
+				$h3.remove();
+
+				const h3 = document.createElement("h3");
+				h3.textContent = input.value;
+				death.textContent = input.value;
+				section.appendChild(h3);
+
+				form.reset();
+			});
+
+			function myFunction(death) {
+				const element = document.getElementById(input.value);
+				element.remove();
+			}
+		</script>
+	</body>
+</html>
